@@ -1,5 +1,3 @@
-import asyncio
-
 import pytest
 from eeproperty.api import (
     Eeproperty2FARequired,
@@ -39,22 +37,18 @@ class ScriptedSession:
         return FakeResponse(status, payload)
 
 
-def run(coro):
-    return asyncio.run(coro)
-
-
-def test_login_stores_token_and_uses_it():
+async def test_login_stores_token_and_uses_it():
     session = ScriptedSession([(200, {"token": "t1"}), (200, {"ok": True})])
     client = EepropertyClient(session, "abc", "1234")
 
-    result = run(client._get_with_relogin("https://example.test/data"))
+    result = await client._get_with_relogin("https://example.test/data")
 
     assert result == {"ok": True}
     assert session.calls[0][0] == "POST"
     assert session.calls[1][2] == "t1"
 
 
-def test_expired_token_triggers_one_relogin():
+async def test_expired_token_triggers_one_relogin():
     session = ScriptedSession(
         [
             (200, {"token": "old"}),
@@ -65,13 +59,13 @@ def test_expired_token_triggers_one_relogin():
     )
     client = EepropertyClient(session, "abc", "1234")
 
-    result = run(client._get_with_relogin("https://example.test/data"))
+    result = await client._get_with_relogin("https://example.test/data")
 
     assert result == {"ok": True}
     assert session.calls[-1][2] == "new"
 
 
-def test_second_401_after_relogin_is_an_auth_error():
+async def test_second_401_after_relogin_is_an_auth_error():
     session = ScriptedSession(
         [
             (200, {"token": "old"}),
@@ -83,20 +77,20 @@ def test_second_401_after_relogin_is_an_auth_error():
     client = EepropertyClient(session, "abc", "1234")
 
     with pytest.raises(EepropertyAuthError):
-        run(client._get_with_relogin("https://example.test/data"))
+        await client._get_with_relogin("https://example.test/data")
 
 
-def test_login_without_token_but_with_user_id_means_2fa():
+async def test_login_without_token_but_with_user_id_means_2fa():
     session = ScriptedSession([(200, {"userId": 42})])
     client = EepropertyClient(session, "abc", "1234")
 
     with pytest.raises(Eeproperty2FARequired):
-        run(client.async_login())
+        await client.async_login()
 
 
-def test_login_without_token_or_user_id_is_an_auth_error():
+async def test_login_without_token_or_user_id_is_an_auth_error():
     session = ScriptedSession([(200, {})])
     client = EepropertyClient(session, "abc", "1234")
 
     with pytest.raises(EepropertyAuthError):
-        run(client.async_login())
+        await client.async_login()

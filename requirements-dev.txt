@@ -1,2 +1,5 @@
 aiohttp>=3.9
 pytest>=8
+pytest-asyncio
+pytest-homeassistant-custom-component
+ruff

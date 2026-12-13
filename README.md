@@ -22,12 +22,24 @@ Aucune action sur les machines, les réservations ou les paiements n'est effectu
 
 ## Installation
 
-1. Copier `custom_components/eeproperty` dans `/config/custom_components/`.
-2. Redémarrer Home Assistant.
+Home Assistant 2024.11 ou plus récent.
+
+### Avec HACS (recommandé)
+
+[![Ouvrir dans HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=LeVraiGrandCedre&repository=hassio-vesta&category=integration)
+
+1. Dans HACS, menu **⋮ → Dépôts personnalisés**, ajouter `https://github.com/LeVraiGrandCedre/hassio-vesta` avec le type **Intégration** (ou utiliser le bouton ci-dessus).
+2. Télécharger **eeproperty / Vesta**, puis redémarrer Home Assistant.
 3. Aller dans **Paramètres → Appareils et services → Ajouter une intégration → eeproperty**.
 4. Saisir le code immeuble et le code personnel.
 
-Les identifiants sont enregistrés dans l'entrée de configuration Home Assistant. Ils ne doivent jamais être ajoutés au dépôt.
+### À la main
+
+1. Copier `custom_components/eeproperty` dans `/config/custom_components/`.
+2. Redémarrer Home Assistant.
+3. Poursuivre comme aux étapes 3 et 4 ci-dessus.
+
+Les identifiants sont enregistrés dans l'entrée de configuration Home Assistant. Ils ne doivent jamais être ajoutés au dépôt. Si le code personnel change, Home Assistant propose de le saisir à nouveau.
 
 > Si le compte exige une authentification à deux facteurs par SMS, la connexion automatique n'est actuellement pas prise en charge.
 
@@ -101,4 +113,4 @@ Pour tester l'API réelle en lecture seule, copier `.env.example` en `.env`, y r
 
 ## Tests
 
-Les tests se lancent localement avec `pytest -q`. Aucun workflow CI n'est inclus pour l'instant.
+Les tests se lancent localement avec `pytest -q`. Les workflows GitHub Actions lancent `ruff`, `pytest`, la validation HACS et `hassfest` à chaque push.

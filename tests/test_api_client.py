@@ -25,11 +25,8 @@ class TimeoutSession:
         return TimeoutResponse()
 
 
-def test_response_body_timeout_is_a_domain_error():
+async def test_response_body_timeout_is_a_domain_error():
     client = EepropertyClient(TimeoutSession(), "CODE", "1234")
 
-    async def run():
-        with pytest.raises(EepropertyConnectionError):
-            await client._request("GET", "https://example.test")
-
-    asyncio.run(run())
+    with pytest.raises(EepropertyConnectionError):
+        await client._request("GET", "https://example.test")
