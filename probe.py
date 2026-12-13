@@ -27,7 +27,7 @@ def load_env() -> None:
         if not line or line.startswith("#") or "=" not in line:
             continue
         key, value = line.split("=", 1)
-        os.environ.setdefault(key.strip(), value.strip())
+        os.environ.setdefault(key.strip(), value.strip().strip("\"'"))
 
 
 def api(method: str, url: str, body: dict | None = None, token: str | None = None) -> dict:
@@ -49,7 +49,7 @@ def api(method: str, url: str, body: dict | None = None, token: str | None = Non
     except urllib.error.HTTPError as exc:
         try:
             payload = json.load(exc)
-        except Exception:
+        except ValueError:
             payload = {}
         status = payload.get("status", "inconnu")
         message = payload.get("message", exc.reason)

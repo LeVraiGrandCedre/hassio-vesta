@@ -8,6 +8,13 @@
           "code": "Code immeuble",
           "pin": "Code personnel"
         }
+      },
+      "reauth_confirm": {
+        "title": "Reconnexion eeproperty",
+        "description": "Le code personnel a été refusé. Saisissez votre code personnel actuel.",
+        "data": {
+          "pin": "Code personnel"
+        }
       }
     },
     "error": {
@@ -16,7 +23,8 @@
       "2fa": "Ce compte exige un code de sécurité supplémentaire (A2F) ; la connexion automatique n'est pas prise en charge."
     },
     "abort": {
-      "already_configured": "Ce compte eeproperty est déjà configuré."
+      "already_configured": "Ce compte eeproperty est déjà configuré.",
+      "reauth_successful": "Reconnexion réussie."
     }
   }
 }

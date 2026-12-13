@@ -72,3 +72,29 @@ def test_latest_use_ignores_non_cycle_entries():
 
     assert latest is not None
     assert latest.date.isoformat() == "2026-01-15T17:49:04.675000+01:00"
+
+
+def test_monthly_summary_ignores_non_cycle_entries_for_cost_and_count():
+    def activity(date, cost, command):
+        return parse_activity({
+            "date": date,
+            "command": command,
+            "activity": "Autre",
+            "machine": None,
+            "duration": None,
+            "cost": cost,
+            "balance": 1000,
+        })
+
+    activities = [
+        activity("2026-01-15T17:49:04.675", 95, "1"),
+        activity("2026-01-10T09:00:00.000", 500, "17"),
+    ]
+
+    summary = monthly_summary(
+        activities,
+        datetime(2026, 1, 15, 18, 0, tzinfo=ZoneInfo("Europe/Zurich")),
+    )
+
+    assert summary.cost_cents == 95
+    assert summary.cycle_count == 1

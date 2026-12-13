@@ -4,7 +4,6 @@ from datetime import timedelta
 
 DOMAIN = "eeproperty"
 NAME = "eeproperty"
-VERSION = "0.2.0"
 
 CONF_CODE = "code"
 CONF_PIN = "pin"

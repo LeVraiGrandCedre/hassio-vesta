@@ -108,7 +108,6 @@ class MachineSensor(EepropertyBaseEntity, SensorEntity):
 
     _attr_device_class = SensorDeviceClass.ENUM
     _attr_options = MACHINE_STATUSES
-    _attr_should_poll = False
 
     def __init__(self, coordinator: EepropertyCoordinator, machine_key: str) -> None:
         super().__init__(coordinator)

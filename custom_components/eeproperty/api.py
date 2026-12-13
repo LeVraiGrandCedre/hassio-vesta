@@ -115,19 +115,22 @@ class MonthlySummary:
 def monthly_summary(
     activities: list[LaundryActivity], now: datetime
 ) -> MonthlySummary:
-    """Additionne le mois courant, dans le fuseau de `now`."""
+    """Additionne les cycles du mois courant, dans le fuseau de `now`.
+
+    Seules les utilisations réelles (`command == "1"`) comptent, pour le coût
+    comme pour le nombre de cycles.
+    """
     local_now = now.astimezone(ZoneInfo("Europe/Zurich"))
-    current = [
+    cycles = [
         activity
         for activity in activities
-        if activity.date.year == local_now.year
+        if activity.command == "1"
+        and activity.date.year == local_now.year
         and activity.date.month == local_now.month
     ]
     return MonthlySummary(
-        cost_cents=sum(
-            activity.cost_cents or 0 for activity in current
-        ),
-        cycle_count=sum(1 for activity in current if activity.command == "1"),
+        cost_cents=sum(activity.cost_cents or 0 for activity in cycles),
+        cycle_count=len(cycles),
     )
 
 

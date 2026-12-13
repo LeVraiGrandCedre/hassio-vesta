@@ -35,10 +35,10 @@ class EepropertyCoordinator(DataUpdateCoordinator[EepropertyData]):
         super().__init__(
             hass,
             _LOGGER,
+            config_entry=entry,
             name=DOMAIN,
             update_interval=DEFAULT_UPDATE_INTERVAL,
         )
-        self.config_entry = entry
         self.client = client
 
     async def _async_update_data(self) -> EepropertyData:

@@ -8,6 +8,13 @@
           "code": "Building code",
           "pin": "Personal code"
         }
+      },
+      "reauth_confirm": {
+        "title": "Reconnect eeproperty",
+        "description": "Your personal code was refused. Enter your current personal code.",
+        "data": {
+          "pin": "Personal code"
+        }
       }
     },
     "error": {
@@ -16,7 +23,8 @@
       "2fa": "This account requires an additional security code (2FA); automatic login is not supported."
     },
     "abort": {
-      "already_configured": "This eeproperty account is already configured."
+      "already_configured": "This eeproperty account is already configured.",
+      "reauth_successful": "Reconnection successful."
     }
   }
 }

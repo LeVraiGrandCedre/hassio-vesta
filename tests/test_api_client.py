@@ -1,7 +1,6 @@
 import asyncio
 
 import pytest
-
 from eeproperty.api import EepropertyClient, EepropertyConnectionError
 
 

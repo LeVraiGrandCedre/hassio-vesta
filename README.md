@@ -90,11 +90,13 @@ pytest -q
 
 Les tests unitaires ne contactent pas l'API et ne nécessitent pas d'identifiants.
 
+Pour tester l'API réelle en lecture seule, copier `.env.example` en `.env`, y renseigner le code immeuble et le code personnel, puis lancer `python probe.py`. Le script n'affiche ni identifiants, ni token.
+
 ## Sécurité et limites
 
 - Aucun paiement n'est initié par cette intégration.
 - Aucun secret, token ou fichier `.env` ne doit être commité.
-- Le polling est limité à une requête toutes les 60 secondes.
+- Le polling a lieu toutes les 60 secondes ; chaque passage lit le compte, les machines et les 100 dernières utilisations, soit trois requêtes GET.
 - Projet indépendant, sans affiliation avec eeproperty SA.
 
 ## Tests
