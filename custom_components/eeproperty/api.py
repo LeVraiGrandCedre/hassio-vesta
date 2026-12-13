@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import asyncio
 from dataclasses import dataclass, field
 from datetime import datetime
 from typing import Any
@@ -81,7 +80,7 @@ def parse_activity_date(value: Any) -> datetime:
     """Parse une date API, naïve et locale chez eeproperty."""
     if isinstance(value, (int, float)):
         return datetime.fromtimestamp(value, ZoneInfo("Europe/Zurich"))
-    parsed = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+    parsed = datetime.fromisoformat(str(value))
     if parsed.tzinfo is None:
         parsed = parsed.replace(tzinfo=ZoneInfo("Europe/Zurich"))
     return parsed.astimezone(ZoneInfo("Europe/Zurich"))
@@ -229,7 +228,7 @@ class EepropertyClient:
                     payload = await response.json(content_type=None)
                 except ValueError as err:
                     raise EepropertyConnectionError("Réponse non JSON") from err
-        except (aiohttp.ClientError, asyncio.TimeoutError) as err:
+        except (TimeoutError, aiohttp.ClientError) as err:
             raise EepropertyConnectionError(str(err)) from err
         if not isinstance(payload, dict):
             raise EepropertyConnectionError("Réponse API inattendue")

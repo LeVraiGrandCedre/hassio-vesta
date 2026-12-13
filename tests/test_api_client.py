@@ -1,4 +1,3 @@
-import asyncio
 
 import pytest
 from eeproperty.api import EepropertyClient, EepropertyConnectionError
@@ -17,7 +16,7 @@ class TimeoutResponse:
         return None
 
     async def json(self, content_type=None):
-        raise asyncio.TimeoutError
+        raise TimeoutError
 
 
 class TimeoutSession:
