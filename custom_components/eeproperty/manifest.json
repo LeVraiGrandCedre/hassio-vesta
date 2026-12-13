@@ -1,7 +1,12 @@
 {
   "domain": "eeproperty",
   "name": "eeproperty",
-  "codeowners": ["@LeVraiGrandCedre"],
+  "categories": [
+    "appliances_cleaning.laundry"
+  ],
+  "codeowners": [
+    "@LeVraiGrandCedre"
+  ],
   "config_flow": true,
   "dependencies": [],
   "documentation": "https://github.com/LeVraiGrandCedre/hassio-vesta",
