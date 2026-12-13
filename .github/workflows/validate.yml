@@ -17,8 +17,6 @@ jobs:
       - uses: hacs/action@main
         with:
           category: integration
-          # Pas de licence choisie pour l'instant.
-          ignore: license
 
   hassfest:
     name: Hassfest

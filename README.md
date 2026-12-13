@@ -114,3 +114,7 @@ Pour tester l'API réelle en lecture seule, copier `.env.example` en `.env`, y r
 ## Tests
 
 Les tests se lancent localement avec `pytest -q`. Les workflows GitHub Actions lancent `ruff`, `pytest`, la validation HACS et `hassfest` à chaque push.
+
+## Licence
+
+[MIT](LICENSE).
