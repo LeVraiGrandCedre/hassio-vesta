@@ -1,0 +1,12 @@
+{
+  "domain": "eeproperty",
+  "name": "eeproperty",
+  "codeowners": ["@LeVraiGrandCedre"],
+  "config_flow": true,
+  "dependencies": [],
+  "documentation": "https://github.com/LeVraiGrandCedre/hassio-vesta",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/LeVraiGrandCedre/hassio-vesta/issues",
+  "requirements": [],
+  "version": "0.2.0"
+}

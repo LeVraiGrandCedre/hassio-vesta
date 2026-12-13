@@ -1,0 +1,22 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "eeproperty login",
+        "description": "Enter the building code and personal code of your eeproperty account.",
+        "data": {
+          "code": "Building code",
+          "pin": "Personal code"
+        }
+      }
+    },
+    "error": {
+      "auth": "Wrong building code or personal code.",
+      "cannot_connect": "Unable to connect to eeproperty.",
+      "2fa": "This account requires an additional security code (2FA); automatic login is not supported."
+    },
+    "abort": {
+      "already_configured": "This eeproperty account is already configured."
+    }
+  }
+}
